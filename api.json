@@ -1,0 +1,20 @@
+{
+    "auth": {
+        "signup": "/api/auth/register/",
+        "login": "/api/auth/login/",
+        "sendOtp": "/api/auth/send-otp/",
+        "verifyOtp": "/api/auth/verify-otp/",
+        "forgotPassword": "/api/auth/forgot-password/",
+        "getProfile": "/api/auth/profile/"
+    },
+    "student": {
+        "trialStatus": "/api/auth/trial-status/"
+    },
+    "course":{
+        "courses": "/api/courses/"
+    },
+    "payments": {
+        "createOrder": "/api/payments/create_order/",
+        "verifyPayment": "/api/payments/verify_payment/"
+    }
+}
