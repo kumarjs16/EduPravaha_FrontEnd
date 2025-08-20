@@ -11,7 +11,6 @@ export const fetchCourses = createAsyncThunk(
     try {
       const { auth } = getState()
       const token = auth?.token
-      console.log("chinnn:", token)
 
       const response = await axios.get(BASE_URL + apiList.course.courses, {
         headers: {

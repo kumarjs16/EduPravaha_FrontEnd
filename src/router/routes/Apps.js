@@ -92,7 +92,6 @@ const AppRoutes = [
     element: <Calendar />,
     path: '/apps/calendar'
   },
-
   {
     element: <Kanban />,
     path: '/apps/kanban',
@@ -104,7 +103,6 @@ const AppRoutes = [
   {
     element: <Courses/>,
     path: '/courses'
-
   },
   {
     element: <MyCourses />,
