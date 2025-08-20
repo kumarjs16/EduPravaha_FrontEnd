@@ -121,7 +121,7 @@ const authSlice = createSlice({
       state.refreshToken = null;
       localStorage.removeItem('access');
       localStorage.removeItem('refresh');
-      localStorage.removeItem('user');
+      localStorage.removeItem('userData');
     },
   },
   extraReducers: (builder) => {

@@ -11,7 +11,8 @@
         "trialStatus": "/api/auth/trial-status/"
     },
     "course":{
-        "courses": "/api/courses/"
+        "courses": "/api/courses/",
+        "mycourses": "/api/courses/mycourses/"
     },
     "payments": {
         "createOrder": "/api/payments/create_order/",

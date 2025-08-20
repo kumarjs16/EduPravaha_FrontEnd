@@ -4,58 +4,64 @@ import apiList from "../../api.json"
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
-console.log("BASE_URL:", BASE_URL);
-console.log("COURSE API:", BASE_URL + apiList.course.courses);
+// get all courses
+export const fetchCourses = createAsyncThunk(
+  "courses/fetchCourses",
+  async (_, { rejectWithValue, getState }) => {
+    try {
+      const { auth } = getState()
+      const token = auth?.token
+      console.log("chinnn:", token)
 
-export const fetchCourses = createAsyncThunk("courses/fetchCourses", async (_, { rejectWithValue }) => {
-  try {
-    const response = await axios.get(BASE_URL + apiList.course.courses, {
-      headers: {
-        accept: "application/json"
-        // If backend requires CSRF, include token:
-        // "X-CSRFToken": "<your-csrf-token>"
-      }
-    })
-    console.log("Fetched courses:", response.data)
-    return response.data
-  } catch (err) {
-    console.error("Error fetching courses:", err)
-    return rejectWithValue(err.response?.data || "Failed to fetch courses")
-  }
-})
-
-
-export const enrollCourse = createAsyncThunk("courses/enrollCourse", async (courseId, { rejectWithValue }) => {
-  try {
-    const response = await axios.post(
-      `${BASE_URL}/api/courses/enroll/`,
-      { course_id: courseId },
-      {
+      const response = await axios.get(BASE_URL + apiList.course.courses, {
         headers: {
           accept: "application/json",
-          "Content-Type": "application/json"
-          // "X-CSRFToken": "<your-csrf-token>"
+          Authorization: `Bearer ${token}`
         }
-      }
-    )
-    return response.data
-  } catch (err) {
-    return rejectWithValue(err.response?.data || "Failed to enroll in course")
+      })
+      console.log("Fetched courses:", response.data)
+      return response.data
+    } catch (err) {
+      console.error("Error fetching courses:", err)
+      return rejectWithValue(err.response?.data || "Failed to fetch courses")
+    }
   }
-})
+)
+
+// get my enrolled courses
+export const fetchMyCourses = createAsyncThunk(
+  "courses/fetchMyCourses",
+  async (_, { rejectWithValue, getState }) => {
+    try {
+      const { auth } = getState()
+      const token = auth?.token
+      const response = await axios.get(BASE_URL + apiList.course.mycourses, {
+        headers: {
+          accept: "application/json",
+          Authorization: `Bearer ${token}`
+        }
+      })
+      console.log("Fetched my courses:", response.data)
+      return response.data
+    } catch (err) {
+      console.error("Error fetching my courses:", err)
+      return rejectWithValue(err.response?.data || "Failed to fetch my courses")
+    }
+  }
+)
 
 const coursesSlice = createSlice({
   name: "courses",
   initialState: {
     courses: [],
+    mycourseslist: [],
     loading: false,
-    error: null,
-    enrolledCourses: []
+    error: null
   },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // Fetch courses
+      // ---------------- All Courses ----------------
       .addCase(fetchCourses.pending, (state) => {
         state.loading = true
         state.error = null
@@ -69,16 +75,16 @@ const coursesSlice = createSlice({
         state.error = action.payload
       })
 
-      // Enroll course
-      .addCase(enrollCourse.pending, (state) => {
+      // ---------------- My Courses ----------------
+      .addCase(fetchMyCourses.pending, (state) => {
         state.loading = true
         state.error = null
       })
-      .addCase(enrollCourse.fulfilled, (state, action) => {
+      .addCase(fetchMyCourses.fulfilled, (state, action) => {
         state.loading = false
-        state.enrolledCourses.push(action.payload)
+        state.mycourseslist = action.payload.results || []
       })
-      .addCase(enrollCourse.rejected, (state, action) => {
+      .addCase(fetchMyCourses.rejected, (state, action) => {
         state.loading = false
         state.error = action.payload
       })

@@ -17,12 +17,12 @@ export default [
   //   icon: <MessageSquare size={20} />,
   //   navLink: '/apps/chat'
   // },
-  // {
-  //   id: 'todo',
-  //   title: 'Todo',
-  //   icon: <CheckSquare size={20} />,
-  //   navLink: '/apps/todo'
-  // },
+  {
+    id: 'mycourses',
+    title: 'My Courses',
+    icon: <CheckSquare size={20} />,
+    navLink: '/mycourses'
+  },
    {
     id:'courses',
     title: 'Courses',

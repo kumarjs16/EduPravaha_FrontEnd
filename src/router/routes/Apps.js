@@ -2,6 +2,7 @@
 import { lazy } from 'react'
 import { Navigate } from 'react-router-dom'
 import Courses from '../../views/apps/courses'
+import MyCourses from '../../views/apps/mycourses'
 
 const Chat = lazy(() => import('../../views/apps/chat'))
 const Todo = lazy(() => import('../../views/apps/todo'))
@@ -91,6 +92,7 @@ const AppRoutes = [
     element: <Calendar />,
     path: '/apps/calendar'
   },
+
   {
     element: <Kanban />,
     path: '/apps/kanban',
@@ -103,6 +105,10 @@ const AppRoutes = [
     element: <Courses/>,
     path: '/courses'
 
+  },
+  {
+    element: <MyCourses />,
+    path: '/mycourses'
   },
   {
     element: <InvoiceList />,
